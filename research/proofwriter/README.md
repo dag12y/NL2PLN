@@ -1,4 +1,23 @@
-# Private ProofWriter development run
+# ProofWriter research
+
+[Offline comparison (M9)](comparison/results/README.md) · [Report (PDF)](comparison/results/report.pdf) · [Methods and reproduction](comparison/results/reproduction.md) · [Original evaluation (M7)](../results/README.md)
+
+| Same 1,000 questions | Bare Qwen3-8B | Fact lookup | Native PLN | Signed Horn |
+|---|---:|---:|---:|---:|
+| Correct | 568 | 510 | 768 | 955 |
+| Accuracy | 56.8% | 51.0% | 76.8% | 95.5% |
+
+M9 reused the M7 translations. Horn added 445 correct answers over lookup.
+Its **187 gains over native PLN** came from **169 of 187 missed bounded
+Unknowns** and **18 abstentions**, with zero losses. The 169 include **all
+154 structurally clean shared-evidence misses**. Eighteen missed entailments
+remained Unknown.
+
+This follow-up examines a previously analyzed sample with categorical labels.
+Structural checks cannot prove semantic fidelity. The results leave open how
+PLN performs with uncertain evidence. M9 requires no new GPU or model run.
+
+## Private ProofWriter development run
 
 Run these commands from the workspace containing NL2PLN, data and the shared .venv. Use Kaggle CLI with the authorized account. Keep checkpoints and logs outside Git. The tracked notebook defaults to no authorization and five questions. Staging prepares a separate executable copy. The CLI accelerator request and in-notebook CUDA checks both require two T4s. The original runs use engineering revision 4516ec5cbd7916bcf722c8b804908d97d4e5f710.
 

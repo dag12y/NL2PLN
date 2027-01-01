@@ -5,6 +5,32 @@ deployed [PeTTaChainer](https://github.com/rTreutlein/PeTTaChainer) reasoning
 server. It translates statements and questions into a conservative, validated
 Horn-PLN subset and never executes generated model text.
 
+## Offline ProofWriter comparison · M9
+
+[Read the research handover](research/proofwriter/comparison/results/README.md) · [PDF](research/proofwriter/comparison/results/report.pdf) · [Reproduce the analysis](research/proofwriter/comparison/results/reproduction.md)
+
+M9 revisited the 1,000 previously evaluated M7 questions. It kept both
+original scores and ran two offline methods on the same saved translations.
+All three symbolic conditions counted the 26 invalid translations as errors.
+
+| Condition | Accuracy | Macro F1 | Answer coverage |
+|---|---:|---:|---:|
+| Bare Qwen3-8B | 56.8% | 52.96% | 100% |
+| Direct fact lookup | 51.0% | 40.20% | 97.4% |
+| Native PeTTaChainer PLN | 76.8% | 78.45% | 95.6% |
+| Signed Horn forward chaining | **95.5%** | **96.91%** | 97.4% |
+
+Applying rules added 445 correct answers over lookup. Compared with native
+PLN, Horn gained **187** and lost none. It recovered **169 of 187 incorrect
+bounded Unknowns** and answered all **18 native abstentions** correctly.
+The 169 recoveries include **all 154 structurally clean misses where every
+listed proof reused evidence**.
+
+ProofWriter uses categorical labels. The study reused a previously examined
+sample and a single translation run. Its results do not establish general
+superiority over probabilistic PLN. The structural audit cannot guarantee
+semantic correctness or identify why native search missed each proof.
+
 ## Independent ProofWriter evaluation
 
 On 1,000 held-out questions from 614 theories, **Qwen3-8B with NL2PLN and
